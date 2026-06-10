@@ -1,12 +1,15 @@
 package org.example.dronelog.controller;
 
+import jakarta.validation.Valid;
 import org.example.dronelog.dto.PilotoRequestDTO;
 import org.example.dronelog.dto.PilotoResponseDTO;
+import org.example.dronelog.model.StatusMissao;
 import org.example.dronelog.service.PilotoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -19,10 +22,14 @@ public class PilotoController {
         this.pilotoService = pilotoService;
     }
 
+
+    @PostMapping
+    public PilotoResponseDTO cadastrar(@RequestBody @Valid PilotoRequestDTO dto) {
+        return pilotoService.cadastrar(dto);
+    }
     @GetMapping("/listar")
-    public List<PilotoResponseDTO> listar(@RequestParam(required = false) String nome) {
-        // TODO: adaptar a listagem para aceitar uma consulta simples.
-        return pilotoService.listar(nome);
+    public List<PilotoResponseDTO> listar(@RequestParam(required = false) StatusMissao status, @RequestParam(required = false) LocalDate dataPrevista,String localOperacao ) {
+        return pilotoService.listar(status,dataPrevista,localOperacao);
     }
 
     @PutMapping("/{id}")

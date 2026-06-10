@@ -13,8 +13,8 @@ public class SwaggerConfig {
         // TODO: deixar a documentação compatível com o tema da API.
         return new OpenAPI()
                 .info(new Info()
-                        .title("")
+                        .title(" controle de operações com drones em campo")
                         .version("1.0")
-                        .description(""));
+                        .description(" controle de operações com drones em campo se estao em missoes ou se ha pilotos ativos "));
     }
 }

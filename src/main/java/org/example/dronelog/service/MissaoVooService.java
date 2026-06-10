@@ -20,7 +20,6 @@ import java.util.List;
 @Service
 public class MissaoVooService {
 
-    //TODO: completar ou alterar.
     private final MissaoVooRepository missaoVooRepository;
     private final PilotoRepository pilotoRepository;
     private final DroneRepository droneRepository;
@@ -32,13 +31,18 @@ public class MissaoVooService {
         this.droneRepository = droneRepository;
     }
 
-    public List<MissaoVooResponseDTO> listar(StatusMissao status, String localOperacao, LocalDate dataPrevista) {
-        // TODO: construir a listagem e os filtros necessários.
+    public List<MissaoVooResponseDTO> listar(StatusMissao status, String localOperacao, LocalDate dataPrevista ) {
+
+        List<MissaoVoo> missaoVoos;
+        missaoVoos = missaoVooRepository.findByLocalOperacao(localOperacao);
+        missaoVoos = missaoVooRepository.findByStatusMissao(status);
+        missaoVoos = missaoVooRepository.findByStatusDataPrevista(dataPrevista);
+
         return List.of();
     }
 
     public MissaoVooResponseDTO buscarPorId(Long id) {
-        MissaoVoo missaoVoo = buscarMissao(id);
+        MissaoVoo missaoVoo = buscarMissao(id) ;
         return toResponse(missaoVoo);
 
     }
@@ -88,10 +92,11 @@ public class MissaoVooService {
                 missao.getDataPrevista(),
                 missao.getAreaMapeadaKm2(),
                 missao.getStatus(),
-                missao.getDrone(),
-                missao.getPiloto()
+                missao.getPiloto().getIdPiloto(),
+                missao.getPiloto().getNome(),
+                missao.getDrone().getIdDrone(),
+                missao.getDrone().getIdentificador()
         );
-        // TODO: transformar a entidade em resposta sem expor objetos inteiros.
 
     }
 }

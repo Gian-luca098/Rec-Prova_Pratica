@@ -2,10 +2,13 @@ package org.example.dronelog.service;
 
 import org.example.dronelog.dto.PilotoRequestDTO;
 import org.example.dronelog.dto.PilotoResponseDTO;
+import org.example.dronelog.exception.RecursoNaoEncontradoException;
 import org.example.dronelog.model.Piloto;
+import org.example.dronelog.model.StatusMissao;
 import org.example.dronelog.repository.PilotoRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -17,8 +20,8 @@ public class PilotoService {
     }
 
 
-    public List<PilotoResponseDTO> listar(String nome) {
-        // TODO: usar o parâmetro recebido quando fizer sentido.
+    public List<PilotoResponseDTO> listar(StatusMissao status, LocalDate localOperacao, String dataPrevista) {
+
         return pilotoRepository.findAll().stream().map(this::toResponse).toList();
     }
 
@@ -52,14 +55,16 @@ public class PilotoService {
 
     public void deletar(Long id) {
         Piloto piloto = buscarPiloto(id);
+        if (piloto != null) {
+            pilotoRepository.delete(piloto);
+        }
 
-        // TODO: decidir como tratar pilotos com missões vinculadas.
         pilotoRepository.delete(piloto);
     }
 
     public Piloto buscarPiloto(Long id) {
-
-        return pilotoRepository.findById(id).orElse(null);
+        Piloto piloto = buscarPiloto(id);
+        return pilotoRepository.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException("Piloto não encontrado."));
     }
 
     private PilotoResponseDTO toResponse(Piloto piloto) {
